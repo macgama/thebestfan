@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/langue.js"></script>
+<script src="/ecran.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* Les barres du téléphone : dans un onglet Android, Chrome tient lui-même la page hors de la barre d'état et des boutons du bas ; depuis l'icône, la page passe sous les boutons et s'en garde par var(--bas) (ui.css, « Les barres du téléphone »). */if(/Android/i.test(navigator.userAgent)&&matchMedia('(display-mode: browser)').matches){var tbfVp=document.querySelector('meta[name=viewport]');tbfVp.content=tbfVp.content.replace(/,\s*viewport-fit=cover/,'')}</script>
 <script>/* Le bas caché sous les boutons du téléphone. Depuis l'icône, sur le S24+ de Gaël, Chrome dessine la page jusqu'au bas de l'écran, sous les trois boutons, sans toujours en dire la hauteur (var(--bas) à zéro) : le bas de l'accueil restait dessous (captures du 26 octobre 2026), celui de la fiche d'un Fanzzy aussi (28 octobre). Toutes les pages le gardent par var(--bas) (ui.css). Quand la fenêtre descend jusqu'au bas de l'écran (moins de 60 px d'écart : la seule barre d'état), on garde 52 px, la hauteur des boutons ; --bas prend le plus grand des deux. Un onglet, une fenêtre que Chrome tient au-dessus des boutons, ou le plein écran de l'icône (manifeste « fullscreen », 30 octobre 2026 : les boutons y sont cachés), ne garde rien. */try{if(/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: browser)').matches&&!matchMedia('(display-mode: fullscreen)').matches&&screen.height-innerHeight<60)document.documentElement.style.setProperty('--bas-cache','52px')}catch(e){}</script>
@@ -82,7 +83,9 @@ main{width:100%;min-width:0;max-width:var(--colonne);padding:0 12px;--c1:#E0402C
   padding:8px 2px 7px;text-align:center;box-shadow:0 4px 0 #000;min-width:0}
 .st b{display:block;font-family:var(--banner);font-size:22px;font-weight:700;line-height:1.05}
 .st small{display:block;font-family:var(--banner);font-size:9.5px;letter-spacing:.08em;opacity:.8;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  line-height:1.15}
+/* « VIRAGES GAGNÉS » sur deux lignes plutôt que « VIRAGES G… » (audit du
+   19 décembre 2026, 360 et 412 px) : les quatre cases gardent leur largeur. */
 .st.or b{color:var(--projo)}
 
 .cousu{font-family:var(--banner);letter-spacing:.14em;font-size:12.5px;font-weight:600;color:#d8d2c6;display:flex;

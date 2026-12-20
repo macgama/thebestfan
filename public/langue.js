@@ -41,7 +41,7 @@
   /* Les empreintes des dictionnaires : écrites par `npm run langues`, pour
      qu'un dictionnaire changé ait une autre adresse et ne sorte jamais d'un
      cache. */
-  const VERSIONS = /*versions*/{"en":"522290f005","de":"272298ae61","it":"27d8f4c3fa","es":"105722ac8a"}/*fin*/;
+  const VERSIONS = /*versions*/{"en":"4adeb8bb8e","de":"fa15e3c6a5","it":"cbaf55d699","es":"3052bf4534"}/*fin*/;
 
   const lire = () => {
     try {

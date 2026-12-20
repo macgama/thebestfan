@@ -831,6 +831,10 @@ const RUBRIQUES = [
           + 'la mi-temps et au coup de sifflet final. C’est toujours la même notification, qui '
           + 'se met à jour au lieu de s’empiler. Un match commencé avant la nuit se suit '
           + 'jusqu’au bout.'],
+      ['Puis-je jouer avec le téléphone couché ?',
+        'Non : le jeu se joue debout, comme en tribune. Si tu couches ton téléphone, '
+          + 'l’écran te demande de le remettre droit, et tout reprend où tu en étais. '
+          + 'Sur une tablette, les deux sens marchent.'],
       ['Comment inviter un ami à jouer ?',
         'Dans le menu, « Partager le jeu » : choisis WhatsApp, un SMS ou un mail, et '
           + 'ton ami reçoit le lien du jeu avec son image. Sans partage sur ton appareil, '

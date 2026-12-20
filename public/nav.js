@@ -1434,6 +1434,19 @@
     };
     serrer();
     new MutationObserver(serrer).observe(ou, { childList: true, characterData: true, subtree: true });
+    /* La place du titre change aussi sans que la fenêtre bouge : le HUD (le
+       rond du compte) se pose après coup dans la barre et prend ses 50 px.
+       Audit du 19 décembre 2026 : « PASS DE SAI… », « CONFIDEN… » à 360 px,
+       serrés quand la barre était encore vide. On resserre quand un voisin
+       arrive ou change de taille ; le titre lui-même n'est pas observé, pour
+       que `serrer` ne se relance pas en le rapetissant. */
+    const barre = ou.parentElement;
+    if (barre && window.ResizeObserver) {
+      const ro = new ResizeObserver(() => serrer());
+      const suivre = () => { for (const e of barre.children) if (e !== ou) ro.observe(e); };
+      suivre();
+      new MutationObserver(() => { suivre(); serrer(); }).observe(barre, { childList: true });
+    }
     let image = 0;
     window.addEventListener('resize', () => {
       cancelAnimationFrame(image);
