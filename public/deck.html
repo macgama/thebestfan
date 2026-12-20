@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/langue.js"></script>
+<script src="/ecran.js" defer></script>
 <script src="/ecusson.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* Les barres du téléphone : dans un onglet Android, Chrome tient lui-même la page hors de la barre d'état et des boutons du bas ; depuis l'icône, la page passe sous les boutons et s'en garde par var(--bas) (ui.css, « Les barres du téléphone »). */if(/Android/i.test(navigator.userAgent)&&matchMedia('(display-mode: browser)').matches){var tbfVp=document.querySelector('meta[name=viewport]');tbfVp.content=tbfVp.content.replace(/,\s*viewport-fit=cover/,'')}</script>
@@ -176,7 +177,10 @@ h2{margin:20px 16px 9px}
    qui débordent de sa boîte. */
 .rang .id b{display:flex;align-items:center;gap:8px;min-width:0;
   font-family:var(--banner);font-size:15px;letter-spacing:.03em}
-.rang .id b .nom{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Sur deux lignes avant de rogner (audit du 19 décembre 2026) : à 360 px, la
+   case TITULAIRE laissait « Le Pet… » au Petit Pot de Rillettes. */
+.rang .id b .nom{min-width:0;overflow:hidden;line-height:1.1;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
 /* Onze pixels au moins, et 88 % : tout ce qui renseigne se lit en plein jour.
    La hiérarchie tient par la taille et la police, plus par la transparence —
    une précision à 55 % sur un panneau sombre disparaît au soleil. */

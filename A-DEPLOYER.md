@@ -1,5 +1,15 @@
 # À déposer sur Infomaniak
 
+**Mobile et tablette : mots entiers, « Tourne ton téléphone »** (branche
+`claude/project-thread-vbb2fa`, 20 décembre 2026, Gaël : « Petits correctifs +
+portrait »). Code seul. Les titres de la barre, les tuiles de l'accueil et du
+vestiaire, les onglets (Missions, mini-jeux), VIRAGES GAGNÉS du club et les noms
+du deck ne se coupent plus en « … » sur les petits téléphones ; la pub du PASS du
+jour reste dans la colonne sur tablette ; un téléphone tenu couché affiche
+« Tourne ton téléphone » (5 langues, question ajoutée à l'aide). **Redémarrer**.
+
+---
+
 **Virage : des bots en face du joueur seul** (branche `claude/project-thread-a30py6`,
 13 novembre 2026, Gaël : « s'il est seul, il faut que l'adversaire soit représenté
 par un bot », « 3 users vs 3 bots »). Code seul, sans schéma. La tribune qui chante
