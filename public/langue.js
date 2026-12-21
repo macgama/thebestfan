@@ -43,7 +43,18 @@
      cache. */
   const VERSIONS = /*versions*/{"en":"4adeb8bb8e","de":"fa15e3c6a5","it":"cbaf55d699","es":"3052bf4534"}/*fin*/;
 
+  /* ?lang=xx : lien « Jouer » de manigames.online, qui ouvre le jeu dans la
+     langue choisie sur le site. Elle vaut pour l'appareil, mais ne compte ni
+     comme un choix fait à la main ni pour le compte : un joueur qui avait
+     choisi l'allemand ne voit pas son compte passer à l'anglais. */
+  let parAdresse = null;
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (LANGUES.includes(q)) parAdresse = q;
+  } catch {}
+
   const lire = () => {
+    if (parAdresse) return parAdresse;
     try {
       const s = localStorage.getItem('tbf_locale');
       if (LANGUES.includes(s)) return s;
@@ -144,6 +155,7 @@
     accorder() {
       /* Le serveur pose la langue du compte dans le cookie `tbf_langue`
          (voir `attachUser`) : pas de requête de plus. */
+      if (parAdresse) return;
       const compte = /(?:^|;\s*)tbf_langue=(\w+)/.exec(document.cookie)?.[1];
       if (!LANGUES.includes(compte) || compte === langue) return;
       if (choisie) {
